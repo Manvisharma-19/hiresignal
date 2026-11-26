@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Design tokens: change these to re-theme the whole app */
+@theme {
+  --color-ink: #10201f;
+  --color-paper: #f6f4ee;
+  --color-card: #ffffff;
+  --color-line: #e3dfd3;
+  --color-muted: #5f6b69;
+  --color-brand: #0f3d3e;
+  --color-brand-soft: #dcebe6;
+  --color-signal: #e8ff7a;
+  --color-good: #1f7a4d;
+  --color-good-soft: #e3f4ea;
+  --color-warn: #a15c07;
+  --color-warn-soft: #fdf0d8;
+  --color-bad: #b42318;
+  --color-bad-soft: #fde8e6;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Reusable component classes (Tailwind v4 "@utility") */
+@utility card { @apply bg-card border border-line rounded-2xl; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-ink; }
+@utility btn-ghost { @apply btn border border-line bg-card text-ink hover:border-brand; }
+@utility input { @apply w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-ink; }
+@utility chip { @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium; }

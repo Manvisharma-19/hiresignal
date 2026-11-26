@@ -1,0 +1,24 @@
+# Render "Blueprint": lets Render create the backend service from this file.
+# Secrets (DATABASE_URL, GROQ_API_KEY, CORS_ORIGINS) are typed in Render's dashboard, never committed.
+services:
+  - type: web
+    name: hiresignal-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: EMBEDDING_BACKEND
+        value: fastembed
+      - key: GROQ_API_KEY
+        sync: false
