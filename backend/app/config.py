@@ -24,10 +24,13 @@ class Settings(BaseSettings):
 
     # Optional: makes match explanations read more naturally. Free key at console.groq.com
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"  # llama-3.3-70b-versatile was retired by Groq in Aug 2026
 
     # Comma-separated list of frontend URLs allowed to call this API.
     cors_origins: str = "http://localhost:5173"
+
+    # Max AI-copilot requests per user per 10 minutes (protects your free Groq quota)
+    copilot_rate_limit: int = 30
 
     # Fill the database with sample jobs on first start if it is empty.
     auto_seed: bool = True

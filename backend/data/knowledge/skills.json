@@ -1,0 +1,706 @@
+{
+  "Python": {
+    "summary": "A general-purpose language that dominates backend APIs, data work, automation and machine learning. Readable syntax makes it the fastest way to go from idea to working code.",
+    "why": "Almost every backend, data and AI job in India lists it; interviews test core language fluency, not just libraries.",
+    "concepts": ["data types and comprehensions", "functions, *args/**kwargs", "classes and dataclasses", "modules and virtual environments", "exceptions", "iterators and generators", "type hints"],
+    "plan": ["Week 1: core syntax, lists/dicts/sets, functions, writing small scripts daily", "Week 2: classes, exceptions, files, modules; build a CLI tool", "Week 3: type hints, generators, standard library (pathlib, json, collections)", "Week 4: write tests with pytest and package a small project on GitHub"],
+    "project": "A CLI expense tracker that reads/writes JSON, with pytest tests and type hints.",
+    "resources": [{"title": "Official Python Tutorial", "url": "https://docs.python.org/3/tutorial/"}]
+  },
+  "Java": {
+    "summary": "A statically typed, object-oriented language used heavily in Indian enterprise backends, banking and Android.",
+    "why": "Service companies and product companies with large backends hire Java developers in volume; OOP and collections are standard interview topics.",
+    "concepts": ["OOP: classes, interfaces, inheritance", "collections (List, Map, Set)", "exceptions", "generics", "streams and lambdas", "JVM basics and garbage collection", "multithreading basics"],
+    "plan": ["Week 1: syntax, classes, interfaces, practice OOP modelling", "Week 2: collections and generics; solve 15 easy DSA problems in Java", "Week 3: streams, lambdas, exceptions, file I/O", "Week 4: build a console app with Maven and JUnit tests"],
+    "project": "A library management console app with Maven, JUnit tests and clean OOP design.",
+    "resources": [{"title": "dev.java Learn (official)", "url": "https://dev.java/learn/"}]
+  },
+  "JavaScript": {
+    "summary": "The language of the web browser and, through Node.js, of many backends. Every frontend role assumes strong JavaScript.",
+    "why": "Frontend and full-stack interviews probe closures, async code and the event loop, not just frameworks.",
+    "concepts": ["let/const and scope", "functions, closures and this", "arrays/objects and destructuring", "promises and async/await", "the event loop", "modules (import/export)", "DOM basics"],
+    "plan": ["Week 1: syntax, functions, arrays/objects, DOM manipulation", "Week 2: closures, this, prototypes; small interactive page", "Week 3: promises, async/await, fetch an API", "Week 4: modules and tooling; build and deploy a small app"],
+    "project": "A weather dashboard that fetches a public API with async/await and handles errors.",
+    "resources": [{"title": "MDN JavaScript Guide", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"}]
+  },
+  "TypeScript": {
+    "summary": "JavaScript with static types. It catches bugs before runtime and is now the default in most serious React and Node codebases.",
+    "why": "Teams expect you to type props, API responses and functions confidently.",
+    "concepts": ["basic and union types", "interfaces vs type aliases", "generics", "narrowing", "utility types (Partial, Pick)", "tsconfig strictness"],
+    "plan": ["Week 1: types, interfaces, functions; convert a JS file to TS", "Week 2: generics, narrowing, utility types", "Week 3: type a React app's props and API responses", "Week 4: strict mode on a real project; fix all errors"],
+    "project": "Convert one of your JavaScript projects to strict TypeScript and document what bugs the types caught.",
+    "resources": [{"title": "TypeScript Handbook", "url": "https://www.typescriptlang.org/docs/handbook/intro.html"}]
+  },
+  "C++": {
+    "summary": "A high-performance systems language used in competitive programming, game engines, embedded and performance-critical ML inference.",
+    "why": "Common for DSA rounds and roles in systems, embedded and computer vision.",
+    "concepts": ["pointers and references", "RAII and smart pointers", "STL containers and algorithms", "classes and templates", "memory layout", "move semantics"],
+    "plan": ["Week 1: syntax, references, STL vector/map; solve DSA problems", "Week 2: classes, RAII, smart pointers", "Week 3: templates and STL algorithms", "Week 4: build a small CMake project with tests"],
+    "project": "An LRU cache implementation with unit tests and a benchmark.",
+    "resources": [{"title": "LearnCpp.com", "url": "https://www.learncpp.com/"}]
+  },
+  "SQL": {
+    "summary": "The language for querying relational databases. Nearly every software and data role uses it daily.",
+    "why": "Data analyst, backend and data engineer interviews almost always include live SQL questions (joins, GROUP BY, window functions).",
+    "concepts": ["SELECT, WHERE, ORDER BY", "JOINs (inner, left)", "GROUP BY and HAVING", "subqueries and CTEs", "window functions", "indexes and query plans"],
+    "plan": ["Week 1: SELECT, filtering, sorting, JOINs on a sample database", "Week 2: GROUP BY, aggregates, subqueries", "Week 3: CTEs and window functions (ROW_NUMBER, RANK, running totals)", "Week 4: indexes, EXPLAIN, and 30 interview-style practice problems"],
+    "project": "Load a public dataset into PostgreSQL and write 15 business questions as SQL queries in a README.",
+    "resources": [{"title": "SQLBolt interactive lessons", "url": "https://sqlbolt.com/"}, {"title": "PostgreSQL Tutorial (official)", "url": "https://www.postgresql.org/docs/current/tutorial.html"}]
+  },
+  "Bash": {
+    "summary": "The Linux shell scripting language used to automate servers, builds and deployments.",
+    "why": "DevOps and backend roles expect you to read and write small scripts and navigate servers confidently.",
+    "concepts": ["navigation and file commands", "pipes and redirection", "variables and conditionals", "loops", "grep/sed/awk basics", "exit codes", "cron"],
+    "plan": ["Week 1: everyday commands, pipes, permissions", "Week 2: variables, if/for loops, functions", "Week 3: grep, sed, awk for log processing", "Week 4: automate a real task (backup or deploy script)"],
+    "project": "A script that rotates and compresses log files and reports disk usage, scheduled with cron.",
+    "resources": [{"title": "GNU Bash Manual", "url": "https://www.gnu.org/software/bash/manual/bash.html"}]
+  },
+  "HTML": {
+    "summary": "The structure layer of every web page. Semantic, accessible HTML is the foundation of good frontend work.",
+    "why": "Frontend interviews check semantics, forms and accessibility basics.",
+    "concepts": ["semantic elements", "forms and inputs", "links and media", "accessibility (labels, alt text)", "meta tags and SEO basics"],
+    "plan": ["Week 1: semantic layout, forms, tables", "Week 2: accessibility basics; audit a page with Lighthouse"],
+    "project": "An accessible multi-section portfolio page that scores 95+ on Lighthouse accessibility.",
+    "resources": [{"title": "MDN HTML basics", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"}]
+  },
+  "CSS": {
+    "summary": "The styling layer of the web. Flexbox and Grid handle nearly every layout you will need.",
+    "why": "Frontend roles expect responsive layouts without fighting the CSS.",
+    "concepts": ["box model", "selectors and specificity", "flexbox", "grid", "responsive design and media queries", "CSS variables"],
+    "plan": ["Week 1: box model, selectors, flexbox", "Week 2: grid, responsive design; rebuild a real website's layout"],
+    "project": "Recreate a popular landing page layout responsively using only Flexbox and Grid.",
+    "resources": [{"title": "MDN CSS styling basics", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"}]
+  },
+  "React": {
+    "summary": "The most popular library for building user interfaces from reusable components with state.",
+    "why": "The default frontend skill in Indian startup job posts; interviews test hooks, state and rendering behaviour.",
+    "concepts": ["components and props", "useState and useEffect", "lists and keys", "forms and controlled inputs", "lifting state up", "context", "routing"],
+    "plan": ["Week 1: components, props, state; build a todo app", "Week 2: effects, data fetching, loading/error states", "Week 3: routing, context, forms", "Week 4: build and deploy a multi-page app that calls a real API"],
+    "project": "A job-tracker app with routing, API calls and filters, deployed on Vercel or Render.",
+    "resources": [{"title": "react.dev Learn (official)", "url": "https://react.dev/learn"}]
+  },
+  "Next.js": {
+    "summary": "A React framework adding routing, server rendering and API routes for production web apps.",
+    "why": "Used by many product startups for SEO-friendly, fast React sites.",
+    "concepts": ["app router and layouts", "server vs client components", "data fetching and caching", "API routes", "deployment"],
+    "plan": ["Week 1: follow the official Learn course end to end", "Week 2: build and deploy a small blog with dynamic routes"],
+    "project": "A blog with dynamic routes and server-rendered pages deployed on Vercel.",
+    "resources": [{"title": "Next.js Learn (official)", "url": "https://nextjs.org/learn"}]
+  },
+  "Redux": {
+    "summary": "A predictable state container for complex React apps, today usually written with Redux Toolkit.",
+    "why": "Many existing React codebases at Indian companies still use it.",
+    "concepts": ["store, actions, reducers", "Redux Toolkit slices", "selectors", "async thunks", "RTK Query"],
+    "plan": ["Week 1: Redux Toolkit tutorial; move one app's state into slices", "Week 2: async thunks or RTK Query for API data"],
+    "project": "Refactor a React app's global state into Redux Toolkit slices with RTK Query.",
+    "resources": [{"title": "Redux Toolkit Quick Start", "url": "https://redux-toolkit.js.org/tutorials/quick-start"}]
+  },
+  "Tailwind CSS": {
+    "summary": "A utility-first CSS framework for styling directly in markup, popular for fast, consistent UIs.",
+    "why": "Common in modern React/Next.js stacks.",
+    "concepts": ["utility classes", "responsive prefixes", "states (hover, focus)", "theme customization", "component extraction"],
+    "plan": ["Week 1: rebuild a page using only Tailwind utilities, responsive and dark mode"],
+    "project": "Restyle your portfolio with Tailwind including a dark mode.",
+    "resources": [{"title": "Tailwind CSS Docs", "url": "https://tailwindcss.com/docs"}]
+  },
+  "Node.js": {
+    "summary": "A JavaScript runtime for servers, tooling and APIs, built around non-blocking I/O.",
+    "why": "Full-stack and backend roles in startups often use Node with Express or NestJS.",
+    "concepts": ["event loop and async I/O", "modules and npm", "streams", "environment variables", "error handling", "building HTTP servers"],
+    "plan": ["Week 1: Node basics, npm, file and HTTP modules", "Week 2: Express REST API with validation", "Week 3: connect a database, add auth", "Week 4: tests and deployment"],
+    "project": "A REST API for notes with JWT auth, MongoDB or PostgreSQL, and tests.",
+    "resources": [{"title": "Node.js Learn (official)", "url": "https://nodejs.org/en/learn"}]
+  },
+  "Express.js": {
+    "summary": "A minimal web framework for Node.js used to build REST APIs quickly.",
+    "why": "The most common Node backend framework in job descriptions.",
+    "concepts": ["routing", "middleware", "request validation", "error-handling middleware", "CORS and security headers"],
+    "plan": ["Week 1: routes, middleware, CRUD API with validation and error handling"],
+    "project": "A CRUD API with middleware for auth, logging and centralized error handling.",
+    "resources": [{"title": "Express Getting Started", "url": "https://expressjs.com/en/starter/installing.html"}]
+  },
+  "Django": {
+    "summary": "A batteries-included Python web framework with ORM, admin and auth built in.",
+    "why": "Popular for Python backends needing quick, secure CRUD and admin panels.",
+    "concepts": ["models and migrations", "views and URLs", "templates", "admin", "Django REST Framework"],
+    "plan": ["Week 1: official tutorial (polls app)", "Week 2: Django REST Framework API with auth"],
+    "project": "A REST API for a mini e-commerce catalog using Django REST Framework.",
+    "resources": [{"title": "Django official tutorial", "url": "https://docs.djangoproject.com/en/stable/intro/tutorial01/"}]
+  },
+  "Flask": {
+    "summary": "A lightweight Python web framework for small services and APIs.",
+    "why": "Common in ML model serving and small internal tools.",
+    "concepts": ["routes", "request/response", "blueprints", "templates", "extensions"],
+    "plan": ["Week 1: build and deploy a small Flask API that serves an ML model"],
+    "project": "Serve a scikit-learn model via a Flask endpoint with input validation.",
+    "resources": [{"title": "Flask Quickstart", "url": "https://flask.palletsprojects.com/en/stable/quickstart/"}]
+  },
+  "FastAPI": {
+    "summary": "A modern, fast Python framework for APIs with automatic validation and interactive docs, built on type hints.",
+    "why": "Increasingly the default for Python backends and AI/ML APIs; employers like async and Pydantic experience.",
+    "concepts": ["path and query parameters", "Pydantic models for validation", "dependency injection", "async endpoints", "auth with OAuth2/JWT", "automatic OpenAPI docs", "testing with TestClient"],
+    "plan": ["Week 1: official tutorial: paths, bodies, validation", "Week 2: dependencies, database with SQLAlchemy, JWT auth", "Week 3: background tasks, tests with TestClient", "Week 4: Dockerize and deploy"],
+    "project": "A URL-shortener API with JWT auth, PostgreSQL, tests and Docker deployment.",
+    "resources": [{"title": "FastAPI Tutorial (official)", "url": "https://fastapi.tiangolo.com/tutorial/"}]
+  },
+  "Spring Boot": {
+    "summary": "The standard Java framework for building production REST services and microservices.",
+    "why": "The core skill for Java backend roles at large Indian companies.",
+    "concepts": ["dependency injection", "REST controllers", "Spring Data JPA", "configuration and profiles", "validation", "testing", "Spring Security basics"],
+    "plan": ["Week 1: official guides: REST service, JPA", "Week 2: validation, error handling, tests", "Week 3: security with JWT", "Week 4: Dockerize and deploy"],
+    "project": "A banking-style account API with JPA, validation, JWT security and tests.",
+    "resources": [{"title": "Spring Boot Guides (official)", "url": "https://spring.io/guides"}]
+  },
+  "REST APIs": {
+    "summary": "The common style for web APIs: resources at URLs, manipulated with HTTP methods and status codes.",
+    "why": "Every backend and full-stack role expects you to design clean, consistent APIs.",
+    "concepts": ["resources and URL design", "HTTP methods and idempotency", "status codes", "pagination and filtering", "authentication", "versioning", "error formats"],
+    "plan": ["Week 1: HTTP fundamentals; design an API on paper", "Week 2: implement it with proper status codes, pagination and errors"],
+    "project": "Design and document a REST API (OpenAPI) for a library system, then implement it.",
+    "resources": [{"title": "MDN HTTP Overview", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"}]
+  },
+  "GraphQL": {
+    "summary": "A query language for APIs where clients ask for exactly the fields they need.",
+    "why": "Used by product companies with complex frontends.",
+    "concepts": ["schema and types", "queries and mutations", "resolvers", "N+1 problem and batching", "pagination"],
+    "plan": ["Week 1: official Learn guide; build a small GraphQL server over an existing database"],
+    "project": "A GraphQL API on top of your REST project's database, with batching to avoid N+1 queries.",
+    "resources": [{"title": "GraphQL Learn (official)", "url": "https://graphql.org/learn/"}]
+  },
+  "Microservices": {
+    "summary": "An architecture that splits a system into small, independently deployable services communicating over APIs or queues.",
+    "why": "Mid-level backend roles ask how you would split, deploy and debug services.",
+    "concepts": ["service boundaries", "API gateway", "sync vs async communication", "service discovery", "observability (logs, metrics, tracing)", "data ownership per service"],
+    "plan": ["Week 1: read core patterns; draw boundaries for an app you know", "Week 2: split a monolith into two services talking via a queue, run with Docker Compose"],
+    "project": "An orders + notifications pair of services communicating through RabbitMQ or Kafka, run with Docker Compose.",
+    "resources": [{"title": "microservices.io patterns", "url": "https://microservices.io/patterns/"}]
+  },
+  "JWT": {
+    "summary": "JSON Web Tokens: signed tokens used to prove who a user is on every API request.",
+    "why": "Auth questions are standard in backend interviews.",
+    "concepts": ["header, payload, signature", "expiry", "storing tokens safely", "refresh tokens", "common mistakes (no expiry, secrets in code)"],
+    "plan": ["Week 1: implement login with JWT, expiry and protected routes"],
+    "project": "Add JWT auth with refresh tokens to an existing API.",
+    "resources": [{"title": "Introduction to JWT", "url": "https://jwt.io/introduction"}]
+  },
+  "PostgreSQL": {
+    "summary": "A powerful open-source relational database used by most modern backends; extensions like pgvector add vector search.",
+    "why": "The most-requested database in backend job posts.",
+    "concepts": ["schema design and normalization", "indexes", "transactions and isolation", "constraints", "JSONB", "EXPLAIN ANALYZE", "extensions (pgvector)"],
+    "plan": ["Week 1: tutorial; design a schema with constraints", "Week 2: indexes and EXPLAIN on a large table", "Week 3: transactions, JSONB, connect from your API"],
+    "project": "Design a normalized schema for a food-delivery app and benchmark queries before and after indexing.",
+    "resources": [{"title": "PostgreSQL Tutorial (official)", "url": "https://www.postgresql.org/docs/current/tutorial.html"}]
+  },
+  "MySQL": {
+    "summary": "A widely used open-source relational database, common in Java and PHP stacks.",
+    "why": "Frequently paired with Spring Boot in job descriptions.",
+    "concepts": ["tables and keys", "joins", "indexes", "transactions (InnoDB)", "query optimization"],
+    "plan": ["Week 1: core SQL on MySQL; indexes and EXPLAIN"],
+    "project": "Back a Spring Boot or Node API with MySQL and document index decisions.",
+    "resources": [{"title": "MySQL Tutorial (official)", "url": "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html"}]
+  },
+  "MongoDB": {
+    "summary": "A document database storing JSON-like records, flexible for rapidly changing data.",
+    "why": "Common in MERN-stack and Node startup roles.",
+    "concepts": ["documents and collections", "CRUD", "indexes", "aggregation pipeline", "schema design (embed vs reference)"],
+    "plan": ["Week 1: CRUD and indexes", "Week 2: aggregation pipeline and schema design"],
+    "project": "A blogging API on MongoDB with aggregation-based analytics.",
+    "resources": [{"title": "MongoDB University (free)", "url": "https://learn.mongodb.com/"}]
+  },
+  "Redis": {
+    "summary": "An in-memory data store used for caching, sessions, rate limiting and queues.",
+    "why": "Backend interviews ask how you would speed up slow endpoints; caching with Redis is the usual answer.",
+    "concepts": ["key-value basics and TTL", "data structures (lists, sets, hashes, sorted sets)", "caching patterns", "rate limiting", "pub/sub", "persistence basics"],
+    "plan": ["Week 1: core commands and data structures", "Week 2: add caching and rate limiting to an API and measure the speed-up"],
+    "project": "Add Redis caching to a slow API endpoint and show before/after latency in your README.",
+    "resources": [{"title": "Redis Docs (official)", "url": "https://redis.io/docs/latest/"}]
+  },
+  "Elasticsearch": {
+    "summary": "A search engine for full-text search and analytics over large datasets.",
+    "why": "Used for product search, log analytics and job search systems.",
+    "concepts": ["indexes and mappings", "analyzers", "full-text queries", "relevance scoring (BM25)", "aggregations"],
+    "plan": ["Week 1: index documents, write match and bool queries, try aggregations"],
+    "project": "Full-text search with filters over a product catalog.",
+    "resources": [{"title": "Elasticsearch Guide (official)", "url": "https://www.elastic.co/docs/solutions/search"}]
+  },
+  "Firebase": {
+    "summary": "Google's backend-as-a-service: auth, database, storage and hosting for mobile and web apps.",
+    "why": "Common in Android and Flutter roles for fast app backends.",
+    "concepts": ["authentication", "Firestore", "security rules", "cloud storage", "cloud messaging"],
+    "plan": ["Week 1: add Firebase auth and Firestore to a small app with security rules"],
+    "project": "A chat app with Firebase auth, Firestore and proper security rules.",
+    "resources": [{"title": "Firebase Docs", "url": "https://firebase.google.com/docs"}]
+  },
+  "SQLAlchemy": {
+    "summary": "Python's most popular ORM and SQL toolkit for working with relational databases.",
+    "why": "Standard in FastAPI and Flask backends.",
+    "concepts": ["engine and sessions", "declarative models", "relationships", "queries with select()", "migrations with Alembic"],
+    "plan": ["Week 1: ORM tutorial; models, relationships, sessions; add Alembic migrations"],
+    "project": "Add Alembic migrations to an existing FastAPI + SQLAlchemy project.",
+    "resources": [{"title": "SQLAlchemy Unified Tutorial", "url": "https://docs.sqlalchemy.org/en/20/tutorial/"}]
+  },
+  "AWS": {
+    "summary": "Amazon's cloud platform, the most widely used for hosting, storage and managed services.",
+    "why": "Cloud deployment experience is a strong differentiator even for freshers.",
+    "concepts": ["IAM users, roles, policies", "EC2", "S3", "RDS", "Lambda", "VPC basics", "cost awareness"],
+    "plan": ["Week 1: IAM and S3; host a static site", "Week 2: deploy an API on EC2 or App Runner", "Week 3: managed database with RDS", "Week 4: serverless function with Lambda; set a billing alarm"],
+    "project": "Deploy your API on AWS with a managed database, S3 for uploads and a billing alarm.",
+    "resources": [{"title": "AWS Getting Started", "url": "https://aws.amazon.com/getting-started/"}]
+  },
+  "Azure": {
+    "summary": "Microsoft's cloud platform, strong in enterprises already using Microsoft products.",
+    "why": "Many Indian enterprises and service companies run on Azure.",
+    "concepts": ["resource groups", "App Service", "Azure SQL / Cosmos DB", "Blob Storage", "Entra ID (identity)", "Azure DevOps / GitHub Actions"],
+    "plan": ["Week 1: Microsoft Learn fundamentals path", "Week 2: deploy a web API to App Service with CI/CD"],
+    "project": "Deploy a containerized API to Azure App Service with GitHub Actions.",
+    "resources": [{"title": "Microsoft Learn: Azure training", "url": "https://learn.microsoft.com/en-us/training/azure/"}]
+  },
+  "GCP": {
+    "summary": "Google Cloud Platform, known for data and ML services like BigQuery and Vertex AI.",
+    "why": "Data engineering and ML roles often use BigQuery and Cloud Run.",
+    "concepts": ["projects and IAM", "Cloud Run", "Cloud Storage", "BigQuery", "Pub/Sub"],
+    "plan": ["Week 1: deploy a container to Cloud Run; query a public BigQuery dataset"],
+    "project": "Run an analytics query on a BigQuery public dataset and serve results via Cloud Run.",
+    "resources": [{"title": "Google Cloud Docs", "url": "https://cloud.google.com/docs"}]
+  },
+  "Docker": {
+    "summary": "A tool to package an app and everything it needs into a container that runs the same everywhere.",
+    "why": "Expected in backend, ML and DevOps roles; 'works on my machine' is not accepted.",
+    "concepts": ["images vs containers", "Dockerfile instructions", "layers and caching", "volumes", "networks", "Docker Compose", "multi-stage builds"],
+    "plan": ["Week 1: run containers; write a Dockerfile for your API", "Week 2: Docker Compose with API + database; optimize image size"],
+    "project": "Containerize a full project (API + PostgreSQL) with Docker Compose and a multi-stage build.",
+    "resources": [{"title": "Docker Get Started (official)", "url": "https://docs.docker.com/get-started/"}]
+  },
+  "Kubernetes": {
+    "summary": "A system that runs and scales containers across many machines automatically.",
+    "why": "Core DevOps skill and valued in senior backend roles.",
+    "concepts": ["pods", "deployments and replica sets", "services", "config maps and secrets", "ingress", "health probes", "kubectl"],
+    "plan": ["Week 1: official basics tutorial with a local cluster (kind or minikube)", "Week 2: deploy your containerized API with config, secrets and probes"],
+    "project": "Deploy your Docker Compose project to a local Kubernetes cluster with manifests in Git.",
+    "resources": [{"title": "Kubernetes Basics (official)", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/"}]
+  },
+  "CI/CD": {
+    "summary": "Continuous integration and delivery: automatically testing and deploying code on every change.",
+    "why": "Teams expect every project to have automated tests and deploys.",
+    "concepts": ["pipelines and stages", "running tests automatically", "build artifacts", "environments and secrets", "deployment strategies"],
+    "plan": ["Week 1: add a test + lint pipeline to a repo; auto-deploy on merge to main"],
+    "project": "A GitHub Actions pipeline that tests, builds a Docker image and deploys your app.",
+    "resources": [{"title": "GitHub Actions Docs", "url": "https://docs.github.com/en/actions"}]
+  },
+  "GitHub Actions": {
+    "summary": "GitHub's built-in automation for CI/CD workflows defined in YAML.",
+    "why": "The most common CI tool in modern repos.",
+    "concepts": ["workflows and triggers", "jobs and steps", "matrix builds", "secrets", "caching"],
+    "plan": ["Week 1: write a workflow with tests, a matrix and caching"],
+    "project": "Add a CI badge and a matrix test workflow to every project on your profile.",
+    "resources": [{"title": "GitHub Actions Docs", "url": "https://docs.github.com/en/actions"}]
+  },
+  "Jenkins": {
+    "summary": "A long-established open-source automation server for CI/CD pipelines.",
+    "why": "Still widely used in large Indian enterprises.",
+    "concepts": ["pipelines as code (Jenkinsfile)", "stages", "agents", "plugins", "credentials"],
+    "plan": ["Week 1: run Jenkins in Docker and write a Jenkinsfile that tests and builds a project"],
+    "project": "A Jenkinsfile pipeline for one of your projects, run locally in Docker.",
+    "resources": [{"title": "Jenkins Pipeline Tutorial", "url": "https://www.jenkins.io/doc/book/pipeline/"}]
+  },
+  "Terraform": {
+    "summary": "Infrastructure as code: describe cloud resources in files and create them reproducibly.",
+    "why": "Standard in DevOps and cloud engineering roles.",
+    "concepts": ["providers and resources", "state", "variables and outputs", "modules", "plan vs apply"],
+    "plan": ["Week 1: official tutorials; provision a small cloud setup and destroy it"],
+    "project": "Provision your app's cloud infrastructure with Terraform modules kept in Git.",
+    "resources": [{"title": "Terraform Tutorials (official)", "url": "https://developer.hashicorp.com/terraform/tutorials"}]
+  },
+  "Linux": {
+    "summary": "The operating system running most servers. Comfort on the command line is essential for backend and DevOps work.",
+    "why": "You will deploy, debug and inspect logs on Linux servers.",
+    "concepts": ["filesystem and permissions", "processes and signals", "package managers", "networking tools", "systemd services", "logs"],
+    "plan": ["Week 1: daily command-line practice; permissions and processes", "Week 2: run your app as a systemd service on a VM"],
+    "project": "Set up a Linux VM that serves your app behind Nginx as a systemd service.",
+    "resources": [{"title": "Linux Journey", "url": "https://linuxjourney.com/"}]
+  },
+  "Git": {
+    "summary": "Version control for tracking changes and collaborating on code.",
+    "why": "Every team uses it; clean commits and pull requests signal professionalism.",
+    "concepts": ["commits and staging", "branches and merging", "rebasing basics", "resolving conflicts", "pull requests", "good commit messages"],
+    "plan": ["Week 1: branching, merging, resolving conflicts on purpose; open a PR to an open-source project"],
+    "project": "Contribute a small fix or doc improvement to an open-source repository.",
+    "resources": [{"title": "Pro Git book (free)", "url": "https://git-scm.com/book/en/v2"}]
+  },
+  "Nginx": {
+    "summary": "A web server and reverse proxy placed in front of apps for routing, TLS and load balancing.",
+    "why": "Common in deployment and DevOps tasks.",
+    "concepts": ["server blocks", "reverse proxy", "static files", "TLS", "load balancing"],
+    "plan": ["Week 1: reverse-proxy your API and serve a frontend with Nginx in Docker"],
+    "project": "Nginx in front of two API containers with load balancing.",
+    "resources": [{"title": "Nginx Beginner's Guide", "url": "https://nginx.org/en/docs/beginners_guide.html"}]
+  },
+  "Kafka": {
+    "summary": "A distributed event-streaming platform for high-throughput messaging between services.",
+    "why": "Used by fintech and e-commerce companies for event-driven systems.",
+    "concepts": ["topics and partitions", "producers and consumers", "consumer groups", "offsets", "delivery guarantees"],
+    "plan": ["Week 1: quickstart; write a producer and consumer in your language"],
+    "project": "An event-driven order pipeline where services communicate through Kafka topics.",
+    "resources": [{"title": "Apache Kafka Quickstart", "url": "https://kafka.apache.org/quickstart"}]
+  },
+  "RabbitMQ": {
+    "summary": "A message broker for background jobs and decoupling services with queues.",
+    "why": "Common for task queues and microservice communication.",
+    "concepts": ["queues and exchanges", "routing keys", "acknowledgements", "dead-letter queues"],
+    "plan": ["Week 1: official tutorials 1-5; add a background job queue to an API"],
+    "project": "Move slow work (emails, reports) from an API into a RabbitMQ worker.",
+    "resources": [{"title": "RabbitMQ Tutorials", "url": "https://www.rabbitmq.com/tutorials"}]
+  },
+  "Machine Learning": {
+    "summary": "Teaching computers to make predictions from data instead of hand-written rules.",
+    "why": "Core for ML engineer and data scientist roles; interviews test fundamentals like overfitting and evaluation, not just libraries.",
+    "concepts": ["supervised vs unsupervised learning", "train/validation/test splits", "overfitting and regularization", "evaluation metrics", "feature engineering", "cross-validation", "bias and fairness"],
+    "plan": ["Week 1: Google ML Crash Course core modules", "Week 2: scikit-learn end-to-end project with proper validation", "Week 3: compare 3 models; explain metrics trade-offs", "Week 4: deploy the model behind an API"],
+    "project": "An end-to-end prediction project (data cleaning, model comparison, deployed API) with an honest evaluation section.",
+    "resources": [{"title": "Google Machine Learning Crash Course", "url": "https://developers.google.com/machine-learning/crash-course"}, {"title": "scikit-learn Getting Started", "url": "https://scikit-learn.org/stable/getting_started.html"}]
+  },
+  "Deep Learning": {
+    "summary": "Machine learning with neural networks, powering vision, speech and language models.",
+    "why": "Required for computer vision, NLP and research-leaning ML roles.",
+    "concepts": ["neurons, layers, activations", "backpropagation and gradient descent", "loss functions", "CNNs", "RNNs and transformers", "regularization (dropout)", "transfer learning"],
+    "plan": ["Week 1-2: Dive into Deep Learning chapters on MLPs and optimization", "Week 3: CNN on an image dataset", "Week 4: fine-tune a pretrained model"],
+    "project": "Fine-tune a pretrained image model on a small custom dataset and report accuracy honestly.",
+    "resources": [{"title": "Dive into Deep Learning (free book)", "url": "https://d2l.ai/"}]
+  },
+  "NLP": {
+    "summary": "Natural Language Processing: getting computers to understand and generate human language.",
+    "why": "Behind search, chatbots, resume parsing and LLM applications.",
+    "concepts": ["tokenization", "embeddings", "text classification", "named entity recognition", "transformers", "evaluation (precision/recall/F1)"],
+    "plan": ["Week 1: classic NLP with TF-IDF + logistic regression", "Week 2: Hugging Face course chapters 1-3", "Week 3: fine-tune a transformer classifier", "Week 4: compare it to your baseline"],
+    "project": "Fake job posting classifier: TF-IDF baseline vs fine-tuned DistilBERT, with an error analysis.",
+    "resources": [{"title": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter1/1"}]
+  },
+  "Computer Vision": {
+    "summary": "Teaching computers to understand images and video: classification, detection and tracking.",
+    "why": "Used in retail, manufacturing, healthcare and autonomous systems.",
+    "concepts": ["image processing basics", "CNNs", "object detection", "segmentation", "data augmentation", "model optimization for edge"],
+    "plan": ["Week 1: OpenCV basics", "Week 2: image classifier with transfer learning", "Week 3: object detection with a pretrained detector"],
+    "project": "A real-time object detector on webcam video with FPS measurements.",
+    "resources": [{"title": "OpenCV Tutorials", "url": "https://docs.opencv.org/4.x/d9/df8/tutorial_root.html"}]
+  },
+  "Generative AI": {
+    "summary": "AI that generates text, images or code, mostly via large language models accessed through APIs.",
+    "why": "The fastest-growing category of AI roles; employers want people who can build reliable LLM features.",
+    "concepts": ["how LLMs work at a high level", "prompting", "RAG", "evaluation of outputs", "hallucinations and guardrails", "cost and latency trade-offs"],
+    "plan": ["Week 1: LLM basics and prompting", "Week 2: build a RAG app with citations", "Week 3: add evaluations", "Week 4: guardrails, cost tracking, deploy"],
+    "project": "A RAG assistant over a document set with citations and an evaluation set.",
+    "resources": [{"title": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter1/1"}]
+  },
+  "LLMs": {
+    "summary": "Large language models: neural networks trained on huge text corpora that can follow instructions and generate text.",
+    "why": "Most GenAI roles expect you to integrate LLM APIs safely and measure their quality.",
+    "concepts": ["tokens and context windows", "temperature and sampling", "system prompts", "structured outputs (JSON)", "tool/function calling", "evaluation", "prompt injection"],
+    "plan": ["Week 1: call an LLM API; structured JSON outputs", "Week 2: tool calling and RAG", "Week 3: build an eval set; compare two prompts"],
+    "project": "An LLM feature with structured outputs and an automated evaluation script.",
+    "resources": [{"title": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter1/1"}]
+  },
+  "RAG": {
+    "summary": "Retrieval-Augmented Generation: fetch relevant documents first, then let the LLM answer using only them, with citations.",
+    "why": "The most common production LLM pattern; interviews ask about chunking, retrieval quality and hallucinations.",
+    "concepts": ["chunking strategies", "embeddings and vector search", "hybrid search (BM25 + vectors)", "reranking", "citations and grounding", "evaluation (retrieval recall, faithfulness)", "prompt injection from documents"],
+    "plan": ["Week 1: chunk and embed documents; vector search", "Week 2: hybrid retrieval and reranking", "Week 3: grounded answers with citations", "Week 4: build an eval set and measure"],
+    "project": "A document Q&A app with hybrid retrieval, citations and a faithfulness evaluation.",
+    "resources": [{"title": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter1/1"}]
+  },
+  "LangChain": {
+    "summary": "A framework of building blocks for LLM apps: prompts, retrievers, tools and chains.",
+    "why": "Frequently listed in GenAI job posts.",
+    "concepts": ["chat models", "prompt templates", "retrievers and vector stores", "tools", "output parsers"],
+    "plan": ["Week 1: official tutorials; build a RAG chain over your own documents"],
+    "project": "A LangChain RAG app over your college notes with source citations.",
+    "resources": [{"title": "LangChain Docs", "url": "https://docs.langchain.com/"}]
+  },
+  "LangGraph": {
+    "summary": "A library for building stateful, multi-step LLM agents as graphs of nodes and edges.",
+    "why": "Used for agent workflows that need loops, memory and human review steps.",
+    "concepts": ["state", "nodes and edges", "conditional routing", "checkpoints and memory", "human-in-the-loop"],
+    "plan": ["Week 1: official quickstart; build an agent with a critique loop"],
+    "project": "A research agent with a self-critique loop and cost tracking.",
+    "resources": [{"title": "LangChain / LangGraph Docs", "url": "https://docs.langchain.com/"}]
+  },
+  "Prompt Engineering": {
+    "summary": "Designing instructions and examples so LLMs produce reliable, well-formatted outputs.",
+    "why": "Every LLM feature depends on it; good prompts plus evals beat guesswork.",
+    "concepts": ["clear instructions", "few-shot examples", "structured outputs", "role and constraints", "testing prompts with eval sets"],
+    "plan": ["Week 1: rewrite 5 prompts with examples and output schemas; measure each against a small test set"],
+    "project": "A prompt-comparison notebook with a 30-example eval set and measured accuracy.",
+    "resources": [{"title": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter1/1"}]
+  },
+  "Hugging Face": {
+    "summary": "The hub and libraries (Transformers, Datasets) for using and fine-tuning open models.",
+    "why": "Standard toolkit for NLP and open-model work.",
+    "concepts": ["pipelines", "tokenizers", "AutoModel classes", "datasets", "Trainer and fine-tuning", "model hub"],
+    "plan": ["Week 1: course chapters 1-3", "Week 2: fine-tune a small model and publish it on the Hub"],
+    "project": "Fine-tune and publish a text classifier with a model card.",
+    "resources": [{"title": "Hugging Face LLM Course", "url": "https://huggingface.co/learn/llm-course/chapter1/1"}]
+  },
+  "PyTorch": {
+    "summary": "The most popular deep learning framework in research and industry.",
+    "why": "Expected for deep learning, CV and NLP roles.",
+    "concepts": ["tensors and autograd", "nn.Module", "datasets and dataloaders", "training loop", "GPU usage", "saving and loading models"],
+    "plan": ["Week 1: official basics tutorial", "Week 2: write your own training loop for an image classifier"],
+    "project": "Train a classifier from scratch with your own training loop and learning-rate experiments.",
+    "resources": [{"title": "PyTorch Tutorials (official)", "url": "https://pytorch.org/tutorials/beginner/basics/intro.html"}]
+  },
+  "TensorFlow": {
+    "summary": "Google's deep learning framework; Keras provides its high-level API.",
+    "why": "Still common in production ML and mobile (TF Lite).",
+    "concepts": ["Keras Sequential and functional APIs", "callbacks", "tf.data", "saving models", "TF Lite"],
+    "plan": ["Week 1: official beginner tutorials; train and export a model"],
+    "project": "Train a Keras model and export it to TF Lite for a mobile demo.",
+    "resources": [{"title": "TensorFlow Tutorials", "url": "https://www.tensorflow.org/tutorials"}]
+  },
+  "Scikit-learn": {
+    "summary": "Python's standard library for classic machine learning: preprocessing, models and evaluation.",
+    "why": "Most real-world tabular ML starts here; interviews test pipelines and validation.",
+    "concepts": ["estimators and fit/predict", "pipelines", "preprocessing", "cross-validation", "grid search", "metrics"],
+    "plan": ["Week 1: getting started guide; build a pipeline with cross-validation and grid search"],
+    "project": "A complete pipeline (preprocessing + model + grid search) saved and served via an API.",
+    "resources": [{"title": "scikit-learn Getting Started", "url": "https://scikit-learn.org/stable/getting_started.html"}]
+  },
+  "XGBoost": {
+    "summary": "Gradient-boosted decision trees (XGBoost/LightGBM): often the best models for tabular data.",
+    "why": "Win most tabular ML problems; common in fintech and ranking.",
+    "concepts": ["boosting intuition", "key hyperparameters", "early stopping", "feature importance", "SHAP explanations", "learning-to-rank"],
+    "plan": ["Week 1: train XGBoost and LightGBM on a tabular dataset with early stopping; explain with SHAP"],
+    "project": "A credit-risk model comparing logistic regression vs gradient boosting with SHAP explanations.",
+    "resources": [{"title": "XGBoost Docs", "url": "https://xgboost.readthedocs.io/en/stable/"}, {"title": "LightGBM Docs", "url": "https://lightgbm.readthedocs.io/en/stable/"}]
+  },
+  "Pandas": {
+    "summary": "Python's library for loading, cleaning, transforming and analysing tables of data.",
+    "why": "Daily tool for data analysts, scientists and ML engineers.",
+    "concepts": ["DataFrames and Series", "selection with loc/iloc", "groupby and aggregation", "merging and joins", "missing values", "time series basics"],
+    "plan": ["Week 1: getting started tutorials; clean a messy real dataset", "Week 2: groupby, merges and a full analysis notebook"],
+    "project": "Clean and analyse a messy public dataset, documenting every cleaning decision.",
+    "resources": [{"title": "pandas Getting Started", "url": "https://pandas.pydata.org/docs/getting_started/index.html"}]
+  },
+  "NumPy": {
+    "summary": "The foundation for numerical computing in Python with fast n-dimensional arrays.",
+    "why": "Underpins pandas, scikit-learn and deep learning.",
+    "concepts": ["arrays and dtypes", "vectorization", "broadcasting", "indexing", "linear algebra basics"],
+    "plan": ["Week 1: absolute beginners guide; rewrite loops as vectorized code"],
+    "project": "Implement linear regression from scratch with NumPy and compare to scikit-learn.",
+    "resources": [{"title": "NumPy for absolute beginners", "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"}]
+  },
+  "Matplotlib": {
+    "summary": "Python's core plotting library (Seaborn builds on it) for charts and visual analysis.",
+    "why": "Clear charts make analysis convincing to non-technical teams.",
+    "concepts": ["figure and axes", "line/bar/scatter/histogram", "labels and annotations", "subplots", "choosing the right chart"],
+    "plan": ["Week 1: recreate 5 business charts with clear titles and labels"],
+    "project": "A visual report of a dataset with 6 well-labelled charts and written insights.",
+    "resources": [{"title": "Matplotlib Tutorials", "url": "https://matplotlib.org/stable/tutorials/index.html"}]
+  },
+  "Statistics": {
+    "summary": "The maths of drawing conclusions from data: distributions, sampling, tests and uncertainty.",
+    "why": "Data analyst and data scientist interviews test hypothesis testing, A/B tests and probability.",
+    "concepts": ["descriptive statistics", "probability and distributions", "sampling and confidence intervals", "hypothesis testing and p-values", "A/B testing", "correlation vs causation"],
+    "plan": ["Week 1-2: Khan Academy statistics units", "Week 3: analyse an A/B test dataset end to end"],
+    "project": "Analyse an A/B test: check assumptions, test significance and write a recommendation.",
+    "resources": [{"title": "Khan Academy Statistics & Probability", "url": "https://www.khanacademy.org/math/statistics-probability"}]
+  },
+  "Data Analysis": {
+    "summary": "Turning raw data into answers and decisions using SQL, spreadsheets, Python and visualization.",
+    "why": "The core of data analyst roles; interviews often include a case study.",
+    "concepts": ["asking the right question", "cleaning data", "exploratory analysis", "metrics and KPIs", "visualization", "storytelling with data"],
+    "plan": ["Week 1: Kaggle Learn pandas + data visualization", "Week 2: a full case study with a written recommendation"],
+    "project": "A case study on a public dataset ending in 3 clear, actionable recommendations.",
+    "resources": [{"title": "Kaggle Learn (free)", "url": "https://www.kaggle.com/learn"}]
+  },
+  "Power BI": {
+    "summary": "Microsoft's business-intelligence tool for interactive dashboards.",
+    "why": "Very common in Indian analytics and consulting roles.",
+    "concepts": ["importing and transforming data (Power Query)", "data modelling and relationships", "DAX measures", "visuals and slicers", "publishing reports"],
+    "plan": ["Week 1: Microsoft Learn Power BI path", "Week 2: build a sales dashboard with DAX measures"],
+    "project": "A sales dashboard with a star-schema model and 5 DAX measures.",
+    "resources": [{"title": "Microsoft Learn: Power BI", "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"}]
+  },
+  "Tableau": {
+    "summary": "A visual analytics tool for building interactive dashboards.",
+    "why": "Common in analytics teams and consulting.",
+    "concepts": ["dimensions and measures", "calculated fields", "filters and parameters", "dashboards and stories", "LOD expressions"],
+    "plan": ["Week 1: free training videos; publish a dashboard on Tableau Public"],
+    "project": "A public Tableau dashboard on Indian census or economic data.",
+    "resources": [{"title": "Tableau Free Training", "url": "https://www.tableau.com/learn/training"}]
+  },
+  "Excel": {
+    "summary": "Spreadsheets for analysis, reporting and quick models; still everywhere in business.",
+    "why": "Analyst and operations roles test lookups, pivots and formulas.",
+    "concepts": ["formulas and references", "XLOOKUP", "pivot tables", "conditional formatting", "charts", "data validation"],
+    "plan": ["Week 1: XLOOKUP, pivot tables and charts on a sales dataset"],
+    "project": "A monthly sales report with pivots, XLOOKUP and a dashboard sheet.",
+    "resources": [{"title": "Microsoft Excel training", "url": "https://support.microsoft.com/en-us/excel"}]
+  },
+  "Spark": {
+    "summary": "A distributed engine for processing data too big for one machine (PySpark in Python).",
+    "why": "Core for data engineering roles.",
+    "concepts": ["DataFrames", "transformations vs actions", "lazy evaluation", "partitions", "joins and shuffles", "Spark SQL"],
+    "plan": ["Week 1: quick start with PySpark locally", "Week 2: process a multi-GB dataset and optimize joins"],
+    "project": "A PySpark job that cleans and aggregates a large public dataset into Parquet.",
+    "resources": [{"title": "Spark Quick Start (official)", "url": "https://spark.apache.org/docs/latest/quick-start.html"}]
+  },
+  "Airflow": {
+    "summary": "A workflow orchestrator to schedule and monitor data pipelines as Python code.",
+    "why": "Standard in data engineering teams.",
+    "concepts": ["DAGs", "operators and tasks", "scheduling", "retries", "XComs", "monitoring"],
+    "plan": ["Week 1: run Airflow in Docker; build a daily ETL DAG"],
+    "project": "A daily DAG that extracts an API, transforms with pandas and loads into PostgreSQL.",
+    "resources": [{"title": "Apache Airflow Tutorial", "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html"}]
+  },
+  "ETL": {
+    "summary": "Extract, Transform, Load: moving data from sources, cleaning it and loading it into a warehouse.",
+    "why": "The daily work of data engineers.",
+    "concepts": ["batch vs streaming", "idempotent loads", "data quality checks", "incremental loading", "schemas and warehouses"],
+    "plan": ["Week 1: build an idempotent ETL script with data-quality checks; schedule it"],
+    "project": "An incremental ETL pipeline with data-quality checks and a run log.",
+    "resources": [{"title": "Apache Airflow Tutorial", "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html"}]
+  },
+  "MLOps": {
+    "summary": "Practices for shipping and maintaining ML models in production: tracking, deployment, monitoring.",
+    "why": "Companies need models that keep working after the notebook.",
+    "concepts": ["experiment tracking", "model registry", "reproducible pipelines", "model serving", "monitoring and drift", "CI for ML"],
+    "plan": ["Week 1: track experiments with MLflow", "Week 2: serve a model and add drift monitoring"],
+    "project": "Train, track (MLflow), serve (FastAPI + Docker) and monitor a model end to end.",
+    "resources": [{"title": "MLflow Docs", "url": "https://mlflow.org/docs/latest/"}]
+  },
+  "Streamlit": {
+    "summary": "A Python library for turning data scripts into shareable web apps quickly.",
+    "why": "Popular for ML demos and internal tools.",
+    "concepts": ["widgets", "layout", "caching", "session state", "deployment"],
+    "plan": ["Week 1: build and deploy a demo for one of your models"],
+    "project": "A Streamlit demo of your ML model deployed publicly.",
+    "resources": [{"title": "Streamlit Docs", "url": "https://docs.streamlit.io/"}]
+  },
+  "Android": {
+    "summary": "Building native apps for Android phones, today mostly with Kotlin and Jetpack Compose.",
+    "why": "India is an Android-first market; strong demand for app developers.",
+    "concepts": ["activities and lifecycle", "Jetpack Compose UI", "ViewModel and state", "navigation", "networking (Retrofit)", "local storage (Room)"],
+    "plan": ["Week 1-2: official Android Basics with Compose course", "Week 3-4: an app that calls an API and caches data"],
+    "project": "A news app with Compose, Retrofit and offline caching with Room.",
+    "resources": [{"title": "Android Developers Courses", "url": "https://developer.android.com/courses"}]
+  },
+  "Kotlin": {
+    "summary": "A modern, concise JVM language and Google's preferred language for Android.",
+    "why": "Required for most Android roles.",
+    "concepts": ["null safety", "data classes", "extension functions", "coroutines", "collections"],
+    "plan": ["Week 1: official Kotlin tour; coroutines basics"],
+    "project": "A Kotlin console app using coroutines to fetch data concurrently.",
+    "resources": [{"title": "Kotlin Getting Started", "url": "https://kotlinlang.org/docs/getting-started.html"}]
+  },
+  "iOS": {
+    "summary": "Building apps for iPhone and iPad with Swift and SwiftUI.",
+    "why": "Product companies with premium users hire iOS developers.",
+    "concepts": ["Swift basics", "SwiftUI views and state", "navigation", "networking", "persistence"],
+    "plan": ["Week 1-2: Apple's SwiftUI tutorials; build a small app"],
+    "project": "A SwiftUI app that lists items from an API with detail screens.",
+    "resources": [{"title": "Apple SwiftUI Tutorials", "url": "https://developer.apple.com/tutorials/swiftui"}]
+  },
+  "Flutter": {
+    "summary": "Google's UI toolkit for building Android, iOS and web apps from one Dart codebase.",
+    "why": "Popular with Indian startups to ship to both platforms quickly.",
+    "concepts": ["widgets", "state management", "navigation", "async and HTTP", "platform integration"],
+    "plan": ["Week 1: official get-started and codelabs", "Week 2: an app with API calls and state management"],
+    "project": "A cross-platform expense app with charts and local storage.",
+    "resources": [{"title": "Flutter Get Started", "url": "https://docs.flutter.dev/get-started"}]
+  },
+  "Dart": {
+    "summary": "The language behind Flutter: typed, object-oriented, with async built in.",
+    "why": "Needed for Flutter roles.",
+    "concepts": ["null safety", "classes", "async/await and futures", "collections", "streams"],
+    "plan": ["Week 1: language tour and async exercises"],
+    "project": "A Dart CLI that fetches and summarizes data asynchronously.",
+    "resources": [{"title": "Dart Language Tour", "url": "https://dart.dev/language"}]
+  },
+  "Selenium": {
+    "summary": "A tool for automating web browsers, used for end-to-end UI testing.",
+    "why": "Core skill for QA automation roles.",
+    "concepts": ["WebDriver", "locators", "waits", "page object model", "test frameworks", "running in CI"],
+    "plan": ["Week 1: automate login and search flows with page objects; run in CI"],
+    "project": "An automated UI test suite with page objects running in GitHub Actions.",
+    "resources": [{"title": "Selenium Documentation", "url": "https://www.selenium.dev/documentation/"}]
+  },
+  "Unit Testing": {
+    "summary": "Writing small automated tests that check pieces of code work and keep working.",
+    "why": "Teams trust developers who write tests; it is often checked in take-home assignments.",
+    "concepts": ["arrange-act-assert", "fixtures", "mocking", "test coverage", "testing APIs", "TDD basics"],
+    "plan": ["Week 1: add pytest (or JUnit/Jest) tests to an existing project; reach 80% coverage on core logic"],
+    "project": "Add a test suite and coverage badge to your best project.",
+    "resources": [{"title": "pytest Getting Started", "url": "https://docs.pytest.org/en/stable/getting-started.html"}]
+  },
+  "Agile": {
+    "summary": "A way of working in short iterations (sprints) with frequent feedback; Scrum is the most common form.",
+    "why": "Almost every team runs sprints, standups and retrospectives.",
+    "concepts": ["sprints", "user stories", "standups", "backlog", "retrospectives", "estimation"],
+    "plan": ["Week 1: read the Scrum Guide; run your next project as two-week sprints with a board"],
+    "project": "Manage a project with a public Kanban board and sprint notes in the README.",
+    "resources": [{"title": "The Scrum Guide", "url": "https://scrumguides.org/scrum-guide.html"}]
+  },
+  "System Design": {
+    "summary": "Designing large-scale systems: how components, data stores and caches fit together to meet scale and reliability needs.",
+    "why": "Asked in most mid-level interviews and increasingly in fresher rounds at product companies.",
+    "concepts": ["requirements and estimates", "load balancing", "caching", "database choice and sharding", "queues", "consistency vs availability"],
+    "plan": ["Week 1-2: read the primer; design 4 classic systems (URL shortener, feed, chat, rate limiter) on paper"],
+    "project": "Write up the design of one of your own projects as if it had 1 million users.",
+    "resources": [{"title": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer"}]
+  },
+  "Data Structures & Algorithms": {
+    "summary": "The fundamentals of organizing data and solving problems efficiently.",
+    "why": "Most Indian tech hiring includes DSA coding rounds.",
+    "concepts": ["arrays and strings", "hash maps", "two pointers and sliding window", "stacks and queues", "trees and graphs", "recursion and DP", "Big-O"],
+    "plan": ["Week 1-4: follow a structured roadmap, 2-3 problems daily by pattern; revise mistakes weekly"],
+    "project": "Keep a public repo of solutions grouped by pattern with notes on each approach.",
+    "resources": [{"title": "NeetCode Roadmap", "url": "https://neetcode.io/roadmap"}]
+  },
+  "OOP": {
+    "summary": "Object-oriented programming: modelling software as objects with data and behaviour.",
+    "why": "Standard interview topic (encapsulation, inheritance, polymorphism) and low-level design rounds.",
+    "concepts": ["classes and objects", "encapsulation", "inheritance vs composition", "polymorphism", "SOLID principles", "design patterns"],
+    "plan": ["Week 1: model 3 real systems (parking lot, library, elevator) with classes and SOLID"],
+    "project": "A low-level design of a parking lot with tests.",
+    "resources": [{"title": "Python Classes Tutorial", "url": "https://docs.python.org/3/tutorial/classes.html"}]
+  },
+  "Figma": {
+    "summary": "The standard collaborative tool for UI design and prototyping.",
+    "why": "Designers live in it; developers who read Figma files well build UIs faster.",
+    "concepts": ["frames and auto layout", "components and variants", "styles", "prototyping", "dev mode handoff"],
+    "plan": ["Week 1: redesign one screen of an app you use with auto layout and components"],
+    "project": "Redesign a screen of a popular Indian app and write up your reasoning.",
+    "resources": [{"title": "Figma Learn", "url": "https://help.figma.com/hc/en-us/categories/360002051613"}]
+  },
+  "UI/UX": {
+    "summary": "Designing products that are easy and pleasant to use: research, flows, interfaces and testing.",
+    "why": "Design roles need a portfolio showing process, not just pretty screens.",
+    "concepts": ["user research", "personas and journeys", "information architecture", "wireframes and prototypes", "usability testing", "accessibility"],
+    "plan": ["Week 1-2: one full case study from research to tested prototype"],
+    "project": "A case study: research 5 users, redesign a flow, test it and report results.",
+    "resources": [{"title": "Nielsen Norman Group articles", "url": "https://www.nngroup.com/articles/"}]
+  },
+  "Product Management": {
+    "summary": "Deciding what to build and why: understanding users, prioritizing and working with engineering and design.",
+    "why": "APM roles look for structured thinking and user empathy.",
+    "concepts": ["problem discovery", "metrics", "prioritization frameworks", "PRDs", "experimentation", "stakeholder communication"],
+    "plan": ["Week 1-2: write a PRD for a feature in an app you use, with success metrics"],
+    "project": "A PRD plus a metrics dashboard mockup for a feature you would ship.",
+    "resources": [{"title": "Atlassian product management guide", "url": "https://www.atlassian.com/agile/product-management"}]
+  },
+  "Communication": {
+    "summary": "Explaining ideas clearly in writing and speech, to technical and non-technical people.",
+    "why": "Often the deciding factor between candidates with similar skills.",
+    "concepts": ["structuring answers (STAR)", "concise writing", "explaining trade-offs", "active listening", "presenting demos"],
+    "plan": ["Week 1: record yourself explaining 3 projects in 2 minutes each; refine and repeat"],
+    "project": "A 2-minute demo video of your best project with a clear problem-solution-result story.",
+    "resources": [{"title": "Google Technical Writing courses", "url": "https://developers.google.com/tech-writing"}]
+  },
+  "Cybersecurity": {
+    "summary": "Protecting systems and data from attacks.",
+    "why": "Every backend developer should know common web vulnerabilities.",
+    "concepts": ["OWASP Top 10", "authentication and authorization", "injection attacks", "XSS and CSRF", "secrets management", "least privilege"],
+    "plan": ["Week 1: OWASP Top 10; audit one of your projects and fix issues"],
+    "project": "Security-audit your own project against the OWASP Top 10 and document the fixes.",
+    "resources": [{"title": "OWASP Top Ten", "url": "https://owasp.org/www-project-top-ten/"}]
+  }
+}

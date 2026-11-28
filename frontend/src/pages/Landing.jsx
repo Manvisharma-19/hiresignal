@@ -5,6 +5,7 @@ const FEATURES = [
   { title: "Matches that explain themselves", text: "See exactly which skills you have, which you're missing, and why a job ranked where it did." },
   { title: "Your skill-gap roadmap", text: "Find the 3 skills that would unlock the most extra jobs for you, ranked by real demand." },
   { title: "Fake-job protection", text: "Postings that ask for fees, use WhatsApp-only contact or promise unreal pay get flagged before you apply." },
+  { title: "AI Career Copilot", text: "Ask about any job, prep for interviews and get learning plans. Answers cite your own resume, so nothing is made up." },
 ];
 
 const STEPS = [
@@ -54,7 +55,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
+      <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {FEATURES.map((f) => (
           <div key={f.title} className="card p-6">
             <h3 className="text-lg font-bold">{f.title}</h3>

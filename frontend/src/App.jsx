@@ -10,6 +10,8 @@ import Jobs from "./pages/Jobs";
 import JobDetail from "./pages/JobDetail";
 import RecruiterDashboard from "./pages/RecruiterDashboard";
 import Shortlist from "./pages/Shortlist";
+import Copilot from "./pages/Copilot";
+import Interview from "./pages/Interview";
 
 function Logo() {
   return (
@@ -37,6 +39,7 @@ function Nav() {
           {session?.role === "candidate" && (
             <>
               <NavLink to="/for-you" className={link}>For you</NavLink>
+              <NavLink to="/copilot" className={link}>Copilot</NavLink>
               <NavLink to="/skill-gap" className={link}>Skill gap</NavLink>
               <NavLink to="/profile" className={link}>Profile</NavLink>
             </>
@@ -77,6 +80,8 @@ export default function App() {
           <Route path="/jobs/:id" element={<JobDetail />} />
           <Route path="/profile" element={<Protected role="candidate"><Profile /></Protected>} />
           <Route path="/for-you" element={<Protected role="candidate"><Recommendations /></Protected>} />
+          <Route path="/copilot" element={<Protected role="candidate"><Copilot /></Protected>} />
+          <Route path="/interview/:id" element={<Protected role="candidate"><Interview /></Protected>} />
           <Route path="/skill-gap" element={<Protected role="candidate"><SkillGap /></Protected>} />
           <Route path="/recruiter" element={<Protected role="recruiter"><RecruiterDashboard /></Protected>} />
           <Route path="/recruiter/jobs/:id" element={<Protected role="recruiter"><Shortlist /></Protected>} />
@@ -84,7 +89,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="border-t border-line py-6 text-center text-xs text-muted">
-        HireSignal · Sample jobs use fictional companies · Built with FastAPI, PostgreSQL + pgvector, LightGBM and React
+        HireSignal · Sample jobs use fictional companies · Built with FastAPI, PostgreSQL + pgvector, LightGBM, RAG and React
       </footer>
     </div>
   );

@@ -8,6 +8,7 @@ from ..models import Job, User
 from ..schemas import CandidateMatchOut, JDCheckOut, JobIn, JobList, JobOut
 from ..services.indexing import prepare_job
 from ..services.jd_quality import jd_quality
+from ..services.rag import index_job
 from ..services.recommender import shortlist
 
 router = APIRouter(prefix="/jobs", tags=["jobs"])
@@ -58,6 +59,7 @@ def create_job(data: JobIn, user: User = Depends(recruiter_only), db: Session = 
     job = prepare_job(Job(**data.model_dump(), recruiter_id=user.id))
     db.add(job)
     db.commit()
+    index_job(db, job)  # chunks for the Career Copilot (RAG)
     return job
 
 

@@ -6,6 +6,7 @@ from ..database import get_db
 from ..models import CandidateProfile, User
 from ..schemas import ProfileOut, ProfileUpdate
 from ..services.indexing import embed_profile
+from ..services.rag import index_resume
 from ..services.resume_parser import parse_resume
 from ..services.skills import normalize_skills
 
@@ -53,6 +54,7 @@ async def upload_resume(file: UploadFile = File(...), user: User = Depends(candi
         setattr(p, key, value)
     embed_profile(p)
     db.commit()
+    index_resume(db, p)  # chunks + embeddings for the Career Copilot (RAG)
     return _out(p)
 
 

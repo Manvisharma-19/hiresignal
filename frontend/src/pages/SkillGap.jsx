@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
+import LearningPlan from "../components/LearningPlan";
 import { Empty, ErrorBox, PageTitle, Spinner } from "../components/ui";
 
 export default function SkillGap() {
@@ -51,6 +52,7 @@ export default function SkillGap() {
           <p className="mt-3 text-sm text-white/80">After learning one, add it on your Profile page and this roadmap updates.</p>
         </div>
       </div>
+      <LearningPlan />
     </div>
   );
 }

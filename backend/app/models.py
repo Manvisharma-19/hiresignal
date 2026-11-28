@@ -87,3 +87,22 @@ class AppMeta(Base):
 
     key: Mapped[str] = mapped_column(String(100), primary_key=True)
     value: Mapped[str] = mapped_column(String(500))
+
+
+class DocChunk(Base):
+    """
+    A small piece of text used by the RAG Copilot, with its embedding.
+    source_type: resume (owner = that candidate) | job | learning | guide
+    """
+
+    __tablename__ = "doc_chunks"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    owner_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True, index=True)
+    source_type: Mapped[str] = mapped_column(String(20), index=True)
+    source_id: Mapped[str] = mapped_column(String(100), index=True)  # job id, skill name, guide name...
+    title: Mapped[str] = mapped_column(String(255))
+    section: Mapped[str] = mapped_column(String(120), default="")
+    text: Mapped[str] = mapped_column(Text)
+    url: Mapped[str] = mapped_column(String(500), default="")
+    embedding = mapped_column(Embedding, nullable=True)

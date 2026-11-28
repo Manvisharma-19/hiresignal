@@ -66,6 +66,10 @@ export default function JobDetail() {
             <button className="btn-primary mt-5 w-full" onClick={apply} disabled={applied}>
               {applied ? "Marked as applied ✓" : job.apply_url ? "Apply on company site" : "Mark as applied"}
             </button>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <Link to={`/copilot?job=${job.id}`} className="btn-ghost !py-2">💬 Ask Copilot</Link>
+              <Link to={`/interview/${job.id}`} className="btn-ghost !py-2">🎤 Interview prep</Link>
+            </div>
           </div>
         )}
         {!session && (

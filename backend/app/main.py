@@ -14,9 +14,10 @@ from sqlalchemy import func, select
 from .config import settings
 from .database import SessionLocal, init_db
 from .models import Job
-from .routers import auth, jobs, profile, recommendations
+from .routers import auth, copilot, jobs, profile, recommendations
 from .services.embeddings import backend_name
 from .services.indexing import ensure_embedding_backend
+from .services.rag import ensure_knowledge_index
 from .services.recommender import load_ranker
 from .services.scam_detector import _load_model as load_scam_model
 
@@ -34,6 +35,9 @@ async def lifespan(app: FastAPI):
             log.info("Empty database: loading sample jobs...")
             seed(db)
         ensure_embedding_backend(db)
+        n = ensure_knowledge_index(db)
+        if n:
+            log.info("Indexed %d knowledge-base chunks for the Copilot", n)
     log.info("Ready. embeddings=%s ranker=%s scam_model=%s", backend_name(),
              "loaded" if load_ranker() else "fallback", "loaded" if load_scam_model() else "rules-only")
     yield
@@ -41,7 +45,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="HireSignal API",
-    description="Job platform with an explainable two-stage recommender, skill-gap roadmap and fake-job detection.",
+    description="Job platform with an explainable two-stage recommender, skill-gap roadmap, fake-job detection and a RAG Career Copilot.",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -58,6 +62,7 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(jobs.router)
 app.include_router(recommendations.router)
+app.include_router(copilot.router)
 
 
 @app.get("/health", tags=["health"])
@@ -67,4 +72,5 @@ def health():
         "embeddings": backend_name(),
         "ranker": "lightgbm" if load_ranker() else "fallback",
         "scam_model": "ml+rules" if load_scam_model() else "rules-only",
+        "copilot_ai": "groq" if settings.groq_api_key else "basic",
     }

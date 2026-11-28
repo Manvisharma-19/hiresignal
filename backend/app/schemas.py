@@ -135,3 +135,87 @@ class CandidateMatchOut(BaseModel):
     years_experience: float
     location: str
     explanation: MatchExplanation
+
+
+# ---------- Career Copilot (RAG) ----------
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=4000)
+
+
+class CopilotAskIn(BaseModel):
+    question: str = Field(min_length=2, max_length=1000)
+    job_id: int | None = None
+    history: list[ChatTurn] = Field(default_factory=list, max_length=12)
+
+
+class SourceOut(BaseModel):
+    id: str
+    type: str
+    title: str
+    section: str
+    snippet: str
+    url: str = ""
+
+
+class CopilotAnswerOut(BaseModel):
+    answer: str
+    sources: list[SourceOut]
+    mode: Literal["ai", "basic"]
+    grounded: bool
+
+
+class InterviewQuestionOut(BaseModel):
+    id: int
+    type: str
+    question: str
+    why: str
+    sample_answer: str
+    sources: list[str]
+
+
+class InterviewSetOut(BaseModel):
+    questions: list[InterviewQuestionOut]
+    sources: list[SourceOut]
+    mode: Literal["ai", "basic"]
+
+
+class InterviewAnswerIn(BaseModel):
+    question: str = Field(min_length=5, max_length=1000)
+    answer: str = Field(min_length=1, max_length=4000)
+
+
+class InterviewFeedbackOut(BaseModel):
+    score: int
+    strengths: list[str]
+    improvements: list[str]
+    improved_answer: str
+    mode: Literal["ai", "basic"]
+
+
+class LearningResource(BaseModel):
+    title: str
+    url: str
+
+
+class LearningItemOut(BaseModel):
+    skill: str
+    jobs_unlocked: int
+    demand: int
+    summary: str
+    why: str
+    concepts: list[str]
+    plan: list[str]
+    project: str
+    resources: list[LearningResource]
+    curated: bool
+
+
+class LearningPlanOut(BaseModel):
+    skills: list[LearningItemOut]
+    current_strong_matches: int
+
+
+class LearnAskIn(BaseModel):
+    skill: str = Field(min_length=1, max_length=60)
+    question: str = Field(min_length=2, max_length=1000)

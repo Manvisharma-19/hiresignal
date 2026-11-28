@@ -344,6 +344,21 @@ From now on, every `git push` automatically: runs tests (GitHub Actions) → red
 
 ---
 
+## Part 11.5: Turn on the AI Career Copilot (free, 5 min)
+
+The Copilot, Interview Prep and Learning Plan work right away in **basic mode**. A free Groq key turns on full AI answers.
+
+1. Go to **https://console.groq.com** → sign in with Google or GitHub (no card needed).
+2. Click **API Keys → Create API Key** → copy it (it starts with `gsk_`). ⚠️ Treat it like a password.
+3. **On your laptop:** open `backend/.env` and set `GROQ_API_KEY=gsk_...`, then restart the backend.
+4. **On Render:** backend service → **Environment** → add `GROQ_API_KEY` with the same value → **Save, rebuild, and deploy**.
+5. Check `/health`: it should say `"copilot_ai": "groq"`, and the yellow "Basic mode" banner disappears from the Copilot page.
+
+**How to try it:** For you → **💬 Ask Copilot** or **🎤 Interview prep** on any job · Skill gap → **Build my learning plan**.
+Hover the coloured tags (R1, J2, L1) in answers to see exactly which part of your resume or the job each sentence is based on.
+
+---
+
 ## Part 12: Make it resume-worthy (this is what gets interviews)
 
 1. **Get real users.** Share the link with batchmates and juniors (VIT groups, LinkedIn). Even 50 users is a great story.
@@ -357,6 +372,7 @@ From now on, every `git push` automatically: runs tests (GitHub Actions) → red
    > **HireSignal** | FastAPI, PostgreSQL/pgvector, LightGBM, spaCy, React, Docker, GitHub Actions | Live · GitHub
    > • Built a two-stage job recommender (pgvector semantic + skill retrieval, RRF fusion → LightGBM LambdaRank) with SHAP-based match explanations; NDCG@10 of X vs Y for an embedding-only baseline.
    > • Trained a fake-job classifier (TF-IDF + LogReg, F1 Z on EMSCAD) combined with India-specific fraud rules.
+   > • Added a RAG Career Copilot (hybrid BM25 + pgvector retrieval, RRF + MMR, citation validation) for job-fit Q&A, interview prep and learning plans, grounded in each user's resume.
    > • Shipped with JWT auth, CI on SQLite and Postgres, and deployment on Render/Vercel/Neon; N users, M resumes parsed.
 
 ### Be ready to answer these in interviews
@@ -364,6 +380,8 @@ From now on, every `git push` automatically: runs tests (GitHub Actions) → red
 - *Why LightGBM LambdaRank instead of classification?* It's trained to get the **order** right at the top (NDCG), not to predict yes/no.
 - *Why doesn't the LLM pick the jobs?* LLMs are slow, costly and can make things up. Scoring stays deterministic; the LLM only rewrites facts.
 - *What's the cold-start problem and how did you solve it?* No users means no labels, so I started with synthetic labels, then switch to real interactions.
+- *How do you stop the Copilot from making things up?* It only gets retrieved sources, must cite them, and a checker deletes any citation that wasn't retrieved. Without a key it falls back to showing the sources directly.
+- *Why hybrid search?* Vectors catch meaning ("ML engineer" ≈ "machine learning developer"); BM25 catches exact terms like "Kubernetes". RRF combines both without tuning weights.
 - *What would you improve?* A/B test the ranker, OCR for scanned resumes, a skill hierarchy, better location handling.
 
 Read `recommender.py` slowly, top to bottom. If you can explain every function, you'll handle any interview question on this project.

@@ -1,6 +1,6 @@
 # HireSignal
 
-**A job platform for freshers that explains every match, maps your skill gaps, and flags fake job postings.**
+**A job platform for freshers that explains every match, maps your skill gaps, flags fake job postings, and includes a RAG-powered Career Copilot grounded in your own resume.**
 
 🔗 **Live demo:** _add your Vercel link here_ · 📄 **API docs:** _add your Render link here_/docs
 
@@ -20,6 +20,24 @@ you *which* skill to learn next. HireSignal fixes all three:
 | **Fake-job detection** | India-specific rules (fees, WhatsApp/Telegram contact, Aadhaar requests, unrealistic pay, personal email) + TF-IDF/Logistic Regression trained on the EMSCAD dataset |
 | **Feedback loop** | Views / saves / applies / "not interested" are logged and used to retrain the ranker |
 | **Recruiter side** | Post jobs, JD quality score (flags biased wording like "rockstar"/"young"), ranked candidate shortlist |
+| **Career Copilot (RAG)** | Chat about your fit, resume and any job. Answers cite your resume `[R]`, the job `[J]` and curated guides `[L]`; made-up citations are stripped |
+| **Interview Prep** | JD-specific technical, project and behavioural questions with resume-grounded STAR sample answers, plus scored practice feedback |
+| **Skill Learning Copilot** | Week-by-week plans, portfolio projects and official resources for your highest-impact missing skills (curated 88-skill knowledge base), with grounded Q&A |
+
+### How the RAG Copilot works
+```
+question ──► hybrid retrieval over doc_chunks (pgvector table)
+             ├─ your resume, chunked by section (private to you)      → [R1..]
+             ├─ the job description, chunked by heading                → [J2..]
+             └─ curated learning notes + job-safety/interview guides   → [L1..]
+             BM25 + embedding similarity → Reciprocal Rank Fusion → MMR (diversity) → per-source quotas
+          + pinned live fact cards: your profile [P1], job facts + LightGBM match analysis [J1]
+          ──► Groq LLM (openai/gpt-oss-120b) with strict grounding rules
+          ──► citation checker removes any [id] that wasn't retrieved ──► answer + sources
+```
+- **Design choice:** the LightGBM recommender still owns ranking; RAG only explains, advises and coaches.
+- **Works without an API key:** every feature has a deterministic "basic mode" (facts + cited snippets, template questions, heuristic STAR feedback). Set `GROQ_API_KEY` for full AI answers.
+- **Safety:** retrieved text is treated as data (prompt-injection rule), resumes are only retrievable by their owner, and per-user rate limiting protects the free LLM quota.
 
 ## Architecture
 ```
@@ -48,7 +66,8 @@ _Fill these in from your own runs (`python -m scripts.train_ranker`, `python -m 
 
 ## Tech stack
 **Backend:** FastAPI, SQLAlchemy, PostgreSQL + pgvector (SQLite for local dev), JWT auth
-**ML/NLP:** spaCy, fastembed, LightGBM, scikit-learn, RapidFuzz, Groq (optional)
+**ML/NLP:** spaCy, fastembed, LightGBM, scikit-learn, RapidFuzz
+**GenAI / RAG:** hybrid BM25 + vector retrieval, RRF, MMR, citation validation, Groq (`openai/gpt-oss-120b`)
 **Frontend:** React, Vite, Tailwind CSS, React Router
 **DevOps:** Docker, GitHub Actions (tests on SQLite and Postgres), Render, Vercel, Neon
 
@@ -79,11 +98,15 @@ A full beginner walkthrough (setup → GitHub → deployment) is in **[GUIDE.md]
 | POST | `/profile/resume` · GET/PUT `/profile` | candidate |
 | GET | `/recommendations` · `/recommendations/skill-gap` · `/recommendations/{id}/explain` | candidate |
 | POST | `/recommendations/feedback` | candidate |
+| POST | `/copilot/ask` · `/copilot/learn/ask` | candidate |
+| GET | `/copilot/interview/{job_id}` · POST `/copilot/interview/{job_id}/feedback` | candidate |
+| GET | `/copilot/learning-plan` · `/copilot/status` | candidate / everyone |
 | GET | `/jobs` (search) · `/jobs/{id}` | everyone |
 | POST | `/jobs` · `/jobs/check` · GET `/jobs/mine` · `/jobs/{id}/shortlist` | recruiter |
 
 ## Roadmap
 - Retrain the ranker on real interactions; A/B test it against the embedding-only baseline
+- RAG evaluation set: retrieval recall and answer faithfulness on 50 labelled questions
 - OCR for scanned resumes
 - Skill hierarchy (knowing Django implies Python)
 - Email alerts for new strong matches

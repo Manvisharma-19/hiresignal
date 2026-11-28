@@ -71,4 +71,14 @@ export const api = {
   createJob: (data) => request("/jobs", { method: "POST", body: data }),
   deleteJob: (id) => request(`/jobs/${id}`, { method: "DELETE" }),
   shortlist: (id) => request(`/jobs/${id}/shortlist`),
+
+  // Career Copilot (RAG)
+  copilotStatus: () => request("/copilot/status", { auth: false }),
+  copilotAsk: (question, jobId, history) =>
+    request("/copilot/ask", { method: "POST", body: { question, job_id: jobId || null, history } }),
+  interview: (jobId) => request(`/copilot/interview/${jobId}`),
+  interviewFeedback: (jobId, question, answer) =>
+    request(`/copilot/interview/${jobId}/feedback`, { method: "POST", body: { question, answer } }),
+  learningPlan: (skills) => request(`/copilot/learning-plan${skills ? `?skills=${encodeURIComponent(skills)}` : ""}`),
+  learnAsk: (skill, question) => request("/copilot/learn/ask", { method: "POST", body: { skill, question } }),
 };

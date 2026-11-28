@@ -4,7 +4,7 @@ import logging
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..models import AppMeta, CandidateProfile, Job
+from ..models import AppMeta, CandidateProfile, DocChunk, Job
 from .embeddings import backend_name, embed_texts, job_text, profile_text
 from .scam_detector import scam_check
 from .skills import extract_skills, normalize_skills
@@ -42,6 +42,11 @@ def reembed_all(db: Session, batch: int = 64) -> int:
             j.embedding = v
     for p in db.scalars(select(CandidateProfile)).all():
         embed_profile(p)
+    chunks = db.scalars(select(DocChunk)).all()  # Copilot (RAG) chunks
+    for i in range(0, len(chunks), batch):
+        part = chunks[i:i + batch]
+        for c, v in zip(part, embed_texts([f"{c.title} - {c.section}\n{c.text}" for c in part])):
+            c.embedding = v
     db.commit()
     return len(jobs)
 

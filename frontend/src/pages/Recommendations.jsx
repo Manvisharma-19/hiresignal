@@ -42,6 +42,8 @@ function RecCard({ rec, onHide, onSave, saved }) {
       <div className="mt-4 flex flex-wrap gap-2">
         <button className="btn-ghost !py-1.5" onClick={toggle}>{open ? "Hide details" : "Why this match?"}</button>
         <button className="btn-ghost !py-1.5" onClick={() => onSave(job.id)} disabled={saved}>{saved ? "Saved ✓" : "Save"}</button>
+        <Link to={`/copilot?job=${job.id}`} className="btn-ghost !py-1.5">💬 Ask Copilot</Link>
+        <Link to={`/interview/${job.id}`} className="btn-ghost !py-1.5">🎤 Interview prep</Link>
         <button className="btn !py-1.5 text-muted hover:text-bad" onClick={() => onHide(job.id)}>Not interested</button>
       </div>
     </article>
