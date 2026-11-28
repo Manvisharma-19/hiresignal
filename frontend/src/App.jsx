@@ -88,9 +88,6 @@ export default function App() {
           <Route path="*" element={<p className="text-muted">Page not found.</p>} />
         </Routes>
       </main>
-      <footer className="border-t border-line py-6 text-center text-xs text-muted">
-        HireSignal · Sample jobs use fictional companies · Built with FastAPI, PostgreSQL + pgvector, LightGBM, RAG and React
-      </footer>
     </div>
   );
 }
