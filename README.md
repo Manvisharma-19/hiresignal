@@ -2,7 +2,7 @@
 
 **A job platform for freshers that explains every match, maps your skill gaps, flags fake job postings, and includes a RAG-powered Career Copilot grounded in your own resume.**
 
-🔗 **Live demo:** _add your Vercel link here_ · 📄 **API docs:** _add your Render link here_/docs
+🔗 **Live demo:** https://hiresignal-web.onrender.com
 
 <!-- Add a screenshot: save it as docs/screenshot.png and uncomment the next line -->
 <!-- ![HireSignal screenshot](docs/screenshot.png) -->
